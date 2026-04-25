@@ -1,0 +1,22 @@
+# Fly.io configuration for Op Finder Telegram worker.
+# Single shared-cpu-1x machine, no inbound services. Loops internally.
+
+app = "op-finder-tg-worker"
+primary_region = "ams"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  POLL_INTERVAL_SEC = "300"
+  POSTS_PER_CHANNEL = "30"
+  POST_LOOKBACK_DAYS = "14"
+  PREFETCH_MAX_CHARS = "10000"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+# No [http_service] — this is a worker process, no inbound traffic.
